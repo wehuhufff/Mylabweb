@@ -1,0 +1,544 @@
+{
+  "common": {
+    "lab_name": "信安联盟实验室",
+    "address": "辽宁省葫芦岛市龙湾南大街188号",
+    "full_address": "葫芦岛市辽宁工程技术大学静远楼-437室、行政楼1008、静远楼420室",
+    "contact_email": "manzhenlong@lntu.edu.cn",
+    "copyright": "© 2026 辽宁工程技术大学信安联盟实验室",
+    "map_url": "https://j.map.baidu.com/53/xFVk"
+  },
+  "index": {
+    "hero_title": "察机析理  ·  履践致远",
+    "hero_subtitle": "辽宁工程技术大学·信安联盟实验室",
+    "intro": "本实验室致力于人工智能的前沿算法研究，特别是计算机视觉与大语言模型的融合应用。",
+    "news": [
+      {
+        "date": "2026-01-07",
+        "title": "恭喜研究生2025级刘天有同学发表论文",
+        "content": ""
+      },
+      {
+        "date": "2026-02-04",
+        "title": "恭喜研究生2024级周瑾钰同学发表论文",
+        "content": "恭喜研究生2024级周瑾钰同学在Chaos,Solitons&Fractals期刊发表论文"
+      },
+      {
+        "date": "2026-01-19",
+        "title": "恭喜研究生2023级高畅同学发表论文",
+        "content": "恭喜研究生2023级高畅同学在IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY期刊发表论文"
+      }
+    ],
+    "activities": [
+      {
+        "title": "",
+        "date": "2026-02-07",
+        "img": "uploads/image/1770444004131-截屏2026-02-05 22.36.31.heic",
+        "description": "",
+        "content": ""
+      },
+      {
+        "title": "2025夏季学术研讨会",
+        "date": "2025-07-15",
+        "img": "uploads/image/1770397482915-截屏2025-09-16 09.13.13.png",
+        "description": "实验室全体成员前往...",
+        "content": "本次研讨会邀请了多位知名专家探讨AI未来..."
+      }
+    ],
+    "intro_img": "uploads/image/1770192044459-截屏2025-09-16 09.13.13.png",
+    "show_intro_img": false
+  },
+  "pi": {
+    "name": "满振龙 副教授",
+    "title": "硕士生导师 / 实验室主任",
+    "email": "manzhenlong@lntu.edu.cn",
+    "office": "葫芦岛市辽宁工程技术大学静远楼-437室",
+    "bio": "辽宁工程技术大学副教授、硕士生导师，博士毕业于长春理工大学计算机科学与技术专业。主要研究方向为人工智能安全、多媒体数据安全、数字水印、可逆信息隐藏和密码学等。在IEEE Transactions on Intelligent Transportation Systems(TOP)、Chaos, Solitons & Fractals (TOP)、IEEE Internet of Things（TOP）、Nonlinear Dynamics（TOP）、IEEE Transactions on Green Communications and Networking、兵工学报等国内外知名期刊发表论文20余篇，入选ESI高倍引论文1篇，参与中文专著1项，参编团体标准1项，参编专著1项，授权发明专利6项。获吉林省科技进步三等奖，葫芦岛市自然科学学术成果一等奖。参与国家重点研发项目1项（一体化融合网络体系结构和关键技术研究）、主持辽宁省科技厅自然基金联合计划项目1项，辽宁省教育厅基本科研业务青年项目1项，葫芦岛市科技计划项目1项。IEEE Transactions on Circuits and Systems for Video Technology、IEEE Transactions on Industrial Informatics、IEEE Transactions on Consumer Electronics等国外知名学术期刊审稿人。",
+    "research_directions": [
+      {
+        "icon": "bi-shield-lock-fill",
+        "title": "生物信息安全",
+        "desc": "专注于生物特征识别与信息安全交叉领域研究。"
+      },
+      {
+        "icon": "bi-cpu-fill",
+        "title": "图像加密与密码学",
+        "desc": "研究高效的图像加密算法及现代密码学应用。"
+      },
+      {
+        "icon": "bi-droplet-fill",
+        "title": "数字水印",
+        "desc": "研究多媒体版权保护、内容认证等数字水印技术。"
+      },
+      {
+        "icon": "bi-eye-slash-fill",
+        "title": "可逆信息隐藏",
+        "desc": "研究在不损坏原始载体前提下的秘密信息嵌入技术。"
+      }
+    ],
+    "recruitment": [
+      "硕士研究生 ：每年招收 4-6 名，欢迎计算机背景同学。",
+      "本科实习生 ：提供科研指导支持。"
+    ],
+    "education": [
+      {
+        "year": "2019.9 - 2022.06",
+        "school": "长春理工大学",
+        "degree": "计算机科学与技术 · 博士"
+      }
+    ]
+  },
+  "members": [
+    {
+      "name": "图像加密",
+      "grade": "2022",
+      "type": "undergrad",
+      "status": "alumni",
+      "img": "uploads/image/1770180146672-avatar-1770180146663.jpg",
+      "research": "图像加密",
+      "papers": "Research on digital information security based on improved pokershuffling and bit-level three-dimensional space replacement",
+      "projects": "",
+      "competitions": "全国大学生数学建模竞赛辽宁省一等奖，辽宁省大学生数学建模竞赛二等奖，全国大学生数学竞赛国家级一等奖，蓝桥杯大赛省级三等奖",
+      "destination": "升学"
+    },
+    {
+      "name": "王鑫琪",
+      "grade": "2023",
+      "type": "undergrad",
+      "status": "current",
+      "img": "uploads/image/1770120856112-avatar-1770120856096.jpg",
+      "research": "图像加密",
+      "papers": "A Hybrid Optimization Framework for Dynamic Multi-Objective Problems Using NSGA-II and Deep Reinforcement Learning，Research on Bench-dragon Path Based on Archimedes Spiral Model",
+      "projects": "第十六届全国大学生数学竞赛（非数学A类）国家一等奖，“高教社杯”全国大学生数学建模竞赛国家二等奖，2025 辽宁省普通高等学校大学生微信小程序应用开发大赛辽宁省二等奖，第十六届“蓝桥杯”全国软件和信息技术专业人才大赛辽宁赛区三等奖，2025年辽宁省普通高等学校本科大学生物理竞赛辽宁省优秀奖，美国大学生数学建模竞赛（MCM）S奖，计算机数据处理安全集成软件（软著），基于人工智能的计算机博弈赛胜率智能分析系统（软著）",
+      "destination": ""
+    },
+    {
+      "name": "杨立钰臻",
+      "grade": "2023",
+      "type": "undergrad",
+      "status": "current",
+      "img": "uploads/image/1770119029196-avatar-1770119029181.jpg",
+      "research": "AI安全，图像加密",
+      "papers": "A privacy protection scheme for biological characteristics based on 4D hyperchaos and matrix transformation",
+      "projects": "中国高校计算机大赛东北赛区三等奖",
+      "destination": ""
+    },
+    {
+      "name": "吴则睿",
+      "grade": "2022",
+      "type": "undergrad",
+      "status": "current",
+      "img": "uploads/image/1770118892315-avatar-1770118892302.jpg",
+      "research": "量子信息处理与视觉安全",
+      "papers": "Post-quantum era: A new data privacy protection scheme combining static circular dispersion scramble and chaotic cryptography，lmage encryption algorithm using 3-D non-equilateral Arnold transform combined with chaos matrix",
+      "projects": "全国大学生数学建模大赛国家一等奖，全国大学生数学竞赛辽宁赛区二等奖，网络技术挑战赛东北赛区三等奖，中国大学生计算机设计大赛省级三等奖，华为ICT大赛省级三等奖",
+      "destination": ""
+    },
+    {
+      "name": "周辛宇",
+      "grade": "2024",
+      "type": "undergrad",
+      "status": "current",
+      "img": "uploads/image/1770118141172-avatar-1770118141162.jpg",
+      "research": "图像加密",
+      "papers": "",
+      "projects": "中国国际大学生创新大赛国家三等奖，“建行杯”辽宁省大学生创新大赛省一等奖，“挑战杯”大学生课外学术科技作品竞赛省一等奖，校级大创项目立项",
+      "destination": ""
+    },
+    {
+      "name": "孙浩宇 ",
+      "grade": "2023",
+      "type": "undergrad",
+      "status": "current",
+      "img": "uploads/image/1770117764413-avatar-1770117764400.jpg",
+      "research": "图像加密 ",
+      "papers": "A 2D-ELSCM-Based Chaotic Image Encryption Scheme for Incomplete Fingerprints",
+      "projects": "中国国际大学生创新大赛国家级铜奖，东三省数学建模一等奖，全国大学生数学建模辽宁省二等奖，亚太杯二等奖，蓝桥杯辽宁省三等奖",
+      "destination": ""
+    },
+    {
+      "name": "董天然",
+      "grade": "2023",
+      "type": "undergrad",
+      "status": "current",
+      "img": "uploads/image/1770117230960-avatar-1770117230947.jpg",
+      "research": "生物信息安全",
+      "papers": "",
+      "projects": "高教社杯全国大学生数学建模大赛全国二等奖，蓝桥杯 C/C++组 辽宁省二等奖，亚太地区大学生数学建模三等奖，华为 ict 大赛辽宁省二等奖",
+      "competitions": "",
+      "destination": ""
+    },
+    {
+      "name": "马世顺",
+      "grade": "2023",
+      "type": "grad",
+      "status": "current",
+      "img": "uploads/image/1770117091303-avatar-1770117091282.jpg",
+      "research": "数字水印",
+      "papers": "A robust watermarking scheme against cut-and-paste attacks based on polar harmonic transform and differential grid verification",
+      "projects": "暂无参与项目",
+      "destination": ""
+    },
+    {
+      "name": "于佳卉",
+      "grade": "2022",
+      "type": "undergrad",
+      "status": "current",
+      "img": "uploads/1769425578083-055f78d8a589efbb29181b036bbb502a.jpg",
+      "research": "数字图像加密",
+      "papers": "Research on an Intelligent Encryption Method for Remote Sensing Images with Variable Dimension Employing Dual-Chaotic system",
+      "projects": "",
+      "destination": ""
+    },
+    {
+      "name": "高畅",
+      "grade": "2023",
+      "type": "grad",
+      "status": "current",
+      "img": "uploads/1769431743034-avatar-1769431743018.jpg",
+      "research": "医学图像加密",
+      "papers": "Dynamic rotation medical image encryption scheme based on improved Lorenz chaos,Medical Data Security in Blockchain: A telemedicine data sharing scheme based on custom OPE and 4D-YG hyperchaotic.",
+      "projects": "2023年度辽宁省教育厅基本科研项目，葫芦岛市科技计划项目，省级创新训练项目",
+      "destination": "升学：大连理工大学"
+    },
+    {
+      "name": "刘建萌",
+      "grade": "2023",
+      "type": "grad",
+      "status": "current",
+      "img": "data/image/刘建萌.jpg",
+      "research": "信息安全/非对称加密",
+      "papers": "Research on cloud dynamic public key information security based on elliptic curve and primitive Pythagoras",
+      "projects": "葫芦岛市项目：基于混沌的非对称生物弱密钥图像加密方法研究，2023年度辽宁省教育厅基本科研项目(青年基金）：医学图像的加密与防篡改技术研究",
+      "destination": ""
+    },
+    {
+      "name": "周瑾钰",
+      "grade": "2024",
+      "type": "grad",
+      "status": "current",
+      "img": "uploads/image/1770204247977-avatar-1770204247966.jpg",
+      "research": "生物信息安全",
+      "papers": "A Reconstruction Scheme for Secure Self-Verification of Medical Images Incorporating Spatiotemporal Chaos Encryption",
+      "projects": "暂无项目",
+      "destination": ""
+    },
+    {
+      "name": "李姝萍",
+      "grade": "2024",
+      "type": "grad",
+      "status": "current",
+      "img": "uploads/image/1770368582530-avatar-1770368582514.jpg",
+      "research": "可逆数据隐藏与图像加密",
+      "papers": " Data protection and efficient transmission for smart healthcare: An RDHEI approach based on LZW compression and composite key mechanism, image Privacy Protection for Green Industrial IoT:Application of Dynamic Collaborative Encryption and Adaptive Embedding Algorithm,High-capacity reversible medical image protection scheme based on chaos-fractal driven dual hiding",
+      "projects": "辽宁省科技厅自然基金",
+      "competitions": "",
+      "destination": ""
+    },
+    {
+      "name": "代宇",
+      "type": "grad",
+      "status": "current",
+      "grade": "2024",
+      "research": "信息安全/量子密码学",
+      "papers": "Exploration of AI security: Application of a novel chaotic map 2D- SCD in the two-dimensional spatial mirror projection algorithm",
+      "projects": "暂无项目",
+      "destination": "",
+      "img": "data/image/代宇.jpg"
+    },
+    {
+      "name": "金炜达",
+      "type": "grad",
+      "status": "current",
+      "grade": "2024",
+      "research": "信息安全与优化算法",
+      "papers": "暂无发表论文",
+      "projects": "暂无项目",
+      "destination": "",
+      "img": "data/image/金炜达.jpg"
+    },
+    {
+      "name": "姚月",
+      "type": "grad",
+      "status": "current",
+      "grade": "2025",
+      "research": "图像加密",
+      "papers": "暂无发表论文",
+      "projects": "暂无项目",
+      "destination": "",
+      "img": "data/image/姚月.jpg"
+    },
+    {
+      "name": "郑丙建",
+      "grade": "2025",
+      "type": "grad",
+      "status": "current",
+      "img": "data/image/郑丙建.jpg",
+      "research": "图像加密",
+      "papers": "暂无发表论文",
+      "projects": "暂无项目",
+      "destination": ""
+    },
+    {
+      "name": "李一统",
+      "grade": "2025",
+      "type": "grad",
+      "status": "current",
+      "img": "uploads/image/1769786532774-avatar-1769786532765.jpg",
+      "research": "图像加密/可逆信息隐藏",
+      "papers": "暂无发表论文",
+      "projects": "暂无项目",
+      "destination": ""
+    },
+    {
+      "name": "刘天有",
+      "grade": "2025",
+      "type": "grad",
+      "status": "current",
+      "img": "data/image/刘天有.jpg",
+      "research": "图像加密",
+      "papers": "edge Computing: A lightweight scheme for secure transfer of telemedicine data based on the Fuchsian Vortex CML spatio-temporal chaotic system",
+      "projects": "暂无项目",
+      "destination": ""
+    },
+    {
+      "name": "韩本扩",
+      "grade": "2025",
+      "type": "grad",
+      "status": "current",
+      "img": "data/image/韩本扩.jpg",
+      "research": "图像加密",
+      "papers": "暂无发表论文",
+      "projects": "暂无项目",
+      "destination": ""
+    }
+  ],
+  "research": {
+    "papers": [
+      {
+        "year": "2025",
+        "title": "A Hybrid Optimization Framework for Dynamic  Multi-Objective Problems Using NSGA-II and Deep Reinforcement  Learning",
+        "title_cn": "",
+        "authors": "王鑫琪",
+        "journal": "AUTEEE-2620",
+        "sci": "OTHER EI",
+        "if": "",
+        "abstract": "",
+        "pdf_url": "uploads/paper/1770287529721-王鑫琪-AUTEEE-2620-A Hybrid Optimization Framework for Dynamic Multi-....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "Research on digital information security based on improved poker shuffling and bit-level three-dimensional space replacement",
+        "title_cn": "",
+        "authors": "刘腾远",
+        "journal": "SPIE会议",
+        "sci": "OTHER EI",
+        "if": "",
+        "abstract": "",
+        "pdf_url": "uploads/paper/1770287416246-刘腾远-SPIE会议-Research on digital information security based on impro....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "A 2D-ELSCM-Based Chaotic Image Encryption Scheme for Incomplete Fingerprints",
+        "title_cn": "",
+        "authors": "孙浩宇",
+        "journal": "The 6th International Conference on Emerging Information Security and Applications (EISA 2025)",
+        "sci": "OTHER EI",
+        "if": "",
+        "abstract": "",
+        "pdf_url": "uploads/paper/1770287326034-孙浩宇-The 6th International Conference on Emerging Information Secur....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "lmage encryption algorithm using 3-D non-equilateral Arnold transform combined with chaos matrix",
+        "title_cn": "",
+        "authors": "吴则睿",
+        "journal": "ICDIP2025 第十七届数字图像处理国际会议",
+        "sci": "OTHER EI",
+        "if": "",
+        "abstract": "The arrival of the big data era has brought the threat of user privacy data leakage while promoting the development of \nsociety, in order to further safeguard the security of image information in the information age, this paper proposes an image \nencryption algorithm using three-dimensional non-equilateral Arnold transform combined with chaotic matrices, in the \ninitial stage, the plain-image is split in three dimensions, and the image is subjected to a 3-D non-equilateral Arnold \ntransform, thereby resulting in its scrambled state. Next, the sequences generated by the 4-D hyperchaotic system are \nreshaped into a diffusion matrix for performing diffusion, and the sequences generated by the cellular automata are split \nand processed at both ends using a sliding window with a window size of 8 and a step of 8. A portion of the sequences are \nreshaped as a second diffusion matrix with a size equal to the plain-image, and the other portion of the 1-D sequences has \nthe effect of creating a scramble effect. Finally, the 3-parameter fractal matrix is utilized to diffuse the image to finally \nobtain the cipher-image. In the meantime, the 4-D hyperchaotic system and Hénon map used as generate parameters and \ndiffusion sequences required by the encryption algorithm. The experimental analysis of six grayscale images “Peppers”, \n“Lake”, “Cameraman”, “Boat”, “Jelly Beans” and “House” verifies the feasibility of the algorithm and the strong  encryption effect. \n",
+        "pdf_url": "uploads/paper/1770218539135-吴则睿-ICDIP2025 第十七届数字图像处理国际会议-lmage encryption algorithm using 3-D ....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "Research on an Intelligent Encryption Method for Remote Sensing Images with Variable Dimension Employing Dual-Chaotic system",
+        "title_cn": "基于双混沌系统的变维遥感图像智能加密方法研究",
+        "authors": "于佳卉",
+        "journal": "Optoelectronics Letters",
+        "sci": "SCI 四区",
+        "if": "1.0",
+        "abstract": "The rapid advancement of remote sensing technology has heightened concerns over the security of sensitive information. This paper pre\u0002sents an intelligent encryption scheme for remote sensing images using dimensionality variation. The scheme employs two \nhigh-dimensional chaotic systems to generate keys for simultaneous row-column scrambling and diffusion. By mapping a \ntwo-dimensional (2D) plain-image to a three-dimensional (3D) space, pixels are rearranged within a 3D cube using a chaotic key, followed by auto-correlation cyclic diffusion. Experimental results demonstrate that this approach significantly enhances encryption security, \nmaking it suitable for secure remote sensing image communication.",
+        "pdf_url": "uploads/paper/1770208393946-于佳卉-Optoelectronics Letters-Research on an Intelligent Encryption ....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "A robust watermarking scheme against cut-and-paste attacks based on polar harmonic transform and differential grid verification",
+        "title_cn": "一种基于极谐波变换（PHT）和微分网格验证的抗剪贴攻击鲁棒水印方案",
+        "authors": "马世顺",
+        "journal": "Journal of the Franklin Institute",
+        "sci": "SCI 三区",
+        "if": "4.2",
+        "abstract": "Digital watermarking technology is a reliable method of copyright protection. However, with the\ncontinuous advancement of multimedia technology, a new type of cut-and-paste attack increas\u0002ingly threatens the copyright security of images. To solve this problem, this paper proposes a\nrobust watermark self-restoration scheme based on polar harmonic transform (PHT) and differ\u0002ential grid verification (DGV) to enhance the robustness of watermarking under cut-and-paste\nattacks. Specifically, standard distortion-compensated quantization index modulation (DC-QIM)\nis used to embed the watermark into PHT moments, which ensures the robustness of the wa\u0002termark against common attacks. Two watermark extraction strategies, regular extraction and\nsliding window extraction, are designed to provide the watermark with strong extraction ca\u0002pability even when it suffers from translation and cut-and-paste attacks. In order to make the\nwatermark with self-restoration ability, the proposed scheme adopts m-sequence to encode the\nwatermark and realizes the self-restoration of the watermark by m-sequence based DGV during\nthe extraction process. The experimental results show that the watermarking scheme maintains\ngood imperceptibility while significantly outperforming similar schemes in terms of robustness\nagainst most types of attacks, especially cropping and translation attacks, and also has the ability\nto resist cut-and-paste attacks.",
+        "pdf_url": "uploads/paper/1770208237371-马世顺-Journal of the Franklin Institute-A robust watermarking scheme....pdf"
+      },
+      {
+        "year": "2024",
+        "title": "Dynamic rotation medical image encryption scheme based on improved Lorenz chaos",
+        "title_cn": "基于改进型洛伦兹（Lorenz）混沌系统的动态旋转医疗图像加密方案",
+        "authors": "高畅",
+        "journal": "NONLINEAR DYNAMICS",
+        "sci": "SCI 二区 Top",
+        "if": "5.6",
+        "abstract": "With the rapid development of AI technology and the continuous improvement of Internet\ntechnology, information technology and intelligent\ntechnology are gradually combined with medical\ntreatment, which has given rise to the rapid rise of\ndigital medical industry, and smart medical alliance\nhas gradually become a hot topic in the medical field.\nThe data and systems in medical institutions are\nfrequently attacked by network due to their high value\nand vulnerability. A large number of network security\nattacks may damage medical services and affect\npatient safety. A dynamic rotation medical image\nencryption scheme based on improved Lorenz chaos is\nproposed for solving the security problems such as\ntheft and tampering faced by digital medical images in\nInternet transmission. Firstly, in order to improve the\nkey randomness and security of image encryption, we\nimproved the classical Lorenz chaotic system. By\nadding new nonlinear adjustment terms and control\nparameters, the generated pseudo-random numbers\nare more unpredictable. From 0–1 test analysis,\nLyapunov exponent and different analysis results, it\ncan be seen that the improved Lorenz chaotic system\nhas a wider range of chaotic parameters and better\nchaotic characteristics. We use the improved chaotic\nsystem as a key generator and apply it to the proposed\nimage encryption scheme with dynamic rotation\npermutation and double diffusion. Under the premise\nof two kinds of scrambling modes within a block and\nbetween blocks, a pixel exchange threshold is inno\u0002vatively designed to judge the feasibility and effec\u0002tiveness of the exchange of pre-exchange pixels. The\ndiffusion algorithm uses a relatively novel filter\ndiffusion method to diffuse the scrambled image,\nand then uses a dynamic diffusion method to further\nimprove the security of the ciphertext image. Through\nthe analysis of the experimental results of a number of\nsecurity tests, it can be seen that the proposed\nscheme is more effective in image encryption, and\ncan effectively resist common attacks.",
+        "pdf_url": "uploads/paper/1770207346560-高畅-NONLINEAR DYNAMICS-Dynamic rotation medical image encryption sc....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "Exploration of AIsecurity: Application of a novel chaotic map 2D- SCD in the two-dimensional spatial mirror projection algorithm",
+        "title_cn": "AI 安全探索：新型混沌映射 2D-SCD 在二维空间镜像投影算法中的应用",
+        "authors": "代宇",
+        "journal": "Optics Communications",
+        "sci": "SCI 三区",
+        "if": "2.5",
+        "abstract": "Artificial intelligence technology has broad prospects, and there are numerous researches related to computer\nvision. Ensuring the security of training image data for artificial intelligence models has become a research\nhotspot. In view of the characteristics of continuity and large amount of data of training images, this paper\ndesigns a new lightweight Two-dimensional Chaotic Map(2D-SCD) as a key generator. While ensuring the\nrandomness of the key, it reduces the complexity of the chaotic system. The superiority of this chaotic\nmap is proved through a series of performance analyses. In addition, this paper also proposes a random\nmirror mapping image security research scheme. Firstly, combined with the proposed Quadrature Amplitude\nModulation(QAM), pixels of different blocks are migrated between blocks with different random waveforms\nto break the correlation between adjacent pixels. Afterwards, a chaotic system is used to generate a random\nmirror. By decomposing the key and pixel value in a 2D space, the key constitutes a spatial mirror, and the\npixel value generates a diffusion value through the projection of this spatial mirror, thereby achieving the\nhiding of plaintext information. Simulation outcomes demonstrate that the suggested encryption method can\nsuccessfully safeguard image security in the context of artificial intelligence",
+        "pdf_url": "uploads/paper/1770207174670-代宇-Optics Communications-Exploration of AIsecurity Application of ....pdf"
+      },
+      {
+        "year": "2026",
+        "title": "Medical Data Security in Blockchain: A  telemedicine data sharing scheme based on custom  OPE and 4D-YG hyperchaotic",
+        "title_cn": "区块链环境下的医疗数据安全：一种基于自定义 OPE 和 4D-YG 超混沌系统的远程医疗数据共享方案",
+        "authors": "高畅",
+        "journal": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY",
+        "sci": "SCI 一区 Top",
+        "if": "11.1",
+        "abstract": "Aiming at the problems of sensitive data leakage\nand unauthorised direct access faced during the storage and\ntransmission of shared medical data, this paper proposes a\nnew medical data security sharing scheme based on blockchain.\nFirstly, to ensure the security and randomness of the keys in the\nscheme, a new 4D-YG hyperchaotic key generator is designed.\nSecondly, self-expanding fractal Sierpinski triangle permutating\noperation is performed on medical images to achieve image\ndecentring effect. Utilize a custom Order-Preserving Encryption\n(OPE) algorithm to diffuse it, ensuring consistency in pixel order\nbefore and after encryption. Subsequently, mix-bit triple normal\u0002ized diffusion is performed on the images that have completed\npreliminary diffusion to enhance the resistance of privacy data\nwithin the image to attacks. Finally, the decryption permission\nfor encrypted shared medical data is restricted through smart\ncontracts in the blockchain. While achieving secure transmission\nof medical data, it enables hospitals to perform medical image\nsegmentation and organ recognition diagnostics on shared data\nin an encrypted state, which is more in line with practical needs.\nAccording to performance test data, the proposed encryption\nalgorithm can effectively resist differential attacks and frequency\nattacks, and the Number of Pixels Change Rate (NPCR) test\nresults can reach the ideal value of 99.6094%",
+        "pdf_url": "uploads/paper/1770206835529-高畅-IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY-....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "Image Privacy Protection for Green Industrial IoT: Application of Dynamic Collaborative Encryption and Adaptive Embedding Algorithm",
+        "title_cn": "面向绿色工业物联网的图像隐私保护：动态协作加密与自适应嵌入算法的应用",
+        "authors": "李姝萍",
+        "journal": "IEEE TRANSACTIONS ON GREEN COMMUNICATIONS AND NETWORKING",
+        "sci": "SCI 二区",
+        "if": "6.7",
+        "abstract": "In the Industrial Internet of Things (IIoT), numer\u0002ous devices are connected to the Internet, forming a huge data\ninteraction network that can monitor industrial production pro\u0002cesses in real time and achieve precise energy control. However,\ndata transmission faces challenges such as privacy and security\nthreats and communication overhead. For this reason, this paper\nputs forward an image security protection framework built on the\nGreen Industrial Internet of Things (GIIoT) communication. In\nthe image data encryption stage, the non-determinism of a chaotic\nsystem is utilized to design a dynamic spiral scrambling method\nto rearrange pixels. The orthogonal matrix is permuted according\nto the singular value decomposition theory, and the chaotic\nsequence generation mechanism is introduced for the purpose of\nperforming random bit XOR operations. Subsequently, through\nthe collaborative embedding method of adaptive histogram shift\nand random bit mapping transformation, the embedding strategy\nis dynamically adjusted based on the statistical characteristics\nof the image, and the cipher-image is covertly embedded in the\ncarrier image to ensure secure transmission. Security analysis and\nperformance assessments demonstrate that the proposed scheme\nachieves strong security, high efficiency, and low communication\noverhead, meeting the needs for secure and sustainable green\ncommunication in the IIoT",
+        "pdf_url": "uploads/paper/1770206538261-李姝萍-IEEE TRANSACTIONS ON GREEN COMMUNICATIONS AND NETWORKING-Image....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "Data protection and efficient transmission for smart healthcare: An RDHEI approach based on LZW compression and composite key mechanism",
+        "title_cn": "智慧医疗中的数据保护与高效传输：一种基于 LZW 压缩和复合密钥机制的加密图像可逆数据隐藏（RDHEI）方法",
+        "authors": "李姝萍",
+        "journal": "Expert Systems With Applications",
+        "sci": "SCI 一区 Top",
+        "if": "7.5",
+        "abstract": "With the swift advancements in the Internet of Medical Things (IoMT), medical personnel can effectively store,\ntransmit and analyze patients’ electronic health records through telemedicine, but personal health data faces risks\nof loss, theft, and cyberattacks. Reversible Data Hiding (RDH) is a crucial method for information protection.\nTo address challenges of existing hiding algorithms based on free space focusing on security and embedding\ncapacity, the paper proposes a data security and efficient encryption model for smart healthcare, along with\nan innovative Reversible Data Hiding in Encrypted Image (RDHEI) scheme. This scheme first optimizes data\nembedding by customizing the edge-baseline differential image preprocessing method and combining it with the\nLempel-Ziv-Welch (LZW) compression characteristics. Secondly, a composite key mechanism is introduced to\nembed private information and encrypt steganographic images respectively to solve the problem of insufficient\nsecurity. In particular, the proposed scheme is lossless and can support selective synchronous recovery of data\naccording to the receiver’s permissions. The proposed scheme achieves an average embedding capacity of up\nto 2.7 bpp, with a PSNR of Inf and an SSIM of 1 for the recovered images. The maximum information entropy\nreaches 7.9978, and the MSE is 18059.98. Experimental results demonstrate that the proposed strategy surpasses\nexisting RDHEI approaches for improving embedding ability and security. Meanwhile, through faster embedding\nand encryption processing speeds, this model can be effectively applied to efficient transmission and secure\nstorage of images in smart healthcare, providing strong support for the secure exchange of medical information.",
+        "pdf_url": "uploads/paper/1770206339852-李姝萍-Expert Systems With Applications-Data protection and efficient....pdf"
+      },
+      {
+        "year": "2026",
+        "title": "Edge Computing: A lightweight scheme for secure transfer of telemedicine data based on the Fuchsian Vortex CML spatio-temporal chaotic system",
+        "title_cn": "边缘计算：一种基于 Fuchsian Vortex CML 时空混沌系统的远程医疗数据安全传输轻量级方案",
+        "authors": "刘天有",
+        "journal": "Physica Scripta",
+        "sci": "SCI 三区",
+        "if": "2.6",
+        "abstract": "In response to the privacy leakage risks faced by medical data transmission to the cloud in areas with weak networks, existing solutions often struggle to balance lightweight and strong security. This paper proposes a lightweight medical image secure transmission scheme based on edge computing: Firstly, Non-Subsampled Contourlet Transform (NSCT) is utilized at the terminal to fuse CT and MRI images; Then design a key generator based on the Fuchsian\nVortex Coupled Map Lattice (FV-CML) spatio-temporal chaotic system; Furthermore, a lightweight encryption algorithm for Spiral-Peano curve 3D section fractal scrambling and Quaternionic chord bit-domain flip diffusion is proposed. After data desensitization is completed at the edge node, it is uploaded to the cloud. Experiments show that this algorithm can effectively resist common attacks, and the encryption takes only about 0.28 seconds,\nproviding a practical solution for the secure transmission of medical data in weak network environments.",
+        "pdf_url": "uploads/paper/1770205773734-刘天有-Physica Scripta-Edge Computing A lightweight scheme for secure....pdf"
+      },
+      {
+        "year": "2026",
+        "title": "A Reconstruction Scheme for Secure Self-Verification of Medical Images Incorporating Spatiotemporal Chaos Encryption",
+        "title_cn": "结合时空混沌加密的医疗图像安全自验证重构方案",
+        "authors": "周瑾钰",
+        "journal": "Chaos,Solitons&Fractals",
+        "sci": "SCI 一区 Top",
+        "if": "5.6",
+        "abstract": "Medical image transmission in telemedicine environments poses significant challenges to data\nintegrity and confidentiality, and existing security solutions generally fail to balance high-strength\nencryption with high-precision self-recovery. To address this integration challenge, this paper pro\u0002poses a medical image security self-verification reconstruction scheme that leverages a spatiotemporal chaotic system. This approach establishes a novel dual-layer security framework. For data integrity, it combines binary block embedding with permutation ordered binary encoding to achieve precise, pixel-level localization and self-recovery of tampering within the regions of interest (ROIs) of medical images. For data confidentiality, a novel nonlinear coupled spatiotemporal chaotic system driven by deep feature fingerprints enables authorized access control for sensitive data while generating high entropy ciphertexts, significantly enhancing the confusion and diffusion capabilities of the encryption algorithm. Experimental simulations validate the framework’s exceptional performance: the tamper detection rate reaches 93.12%, with restored images achieving an SSIM value of 0.9908. Metrics including information entropy, pixel change rate, and uniform average change intensity all approach theoretical optimal values, fully demonstrating the algorithm’s outstanding resistance to statistical and differential attacks. This research establishes a highly secure, integrated medical image transmission solution that substantially enhances the reliability of telemedicine data",
+        "pdf_url": "uploads/paper/1770205386438-周瑾钰-Chaos,Solitons&Fractals-A Reconstruction Scheme for Secure Sel....pdf"
+      },
+      {
+        "year": "2024",
+        "title": "Research on cloud dynamic public key information security based on elliptic curve and primitive Pythagoras",
+        "title_cn": "基于椭圆曲线和本原勾股数的云动态公钥信息安全研究",
+        "authors": "刘建萌",
+        "journal": "ALEXANDRIA ENGINEERING JOURNAL",
+        "sci": "SCI 二区",
+        "if": "6.8",
+        "abstract": "In order to solve the problems of key redundancy, transmission and storage security and the difficulty of realizing the one-time-secret mode in image encryption algorithm, this paper proposes a cloud dynamic public key information security scheme based on elliptic curve and primitive Pythagoras. The 6-D Lorentz hyperchaos system is used as the key generator, and the generated key is stored in the cloud key management center, which supports automatic update and dynamic change to further ensure the security of the key. The encryption key is selected by elliptic curve and primitive Pythagorean triplet. In the scrambling algorithm, according to the parity of random number and the parity of image pixel value coordinates, elliptic curve is used to reset the plaintext image. In the diffusion algorithm, the three-side rotation characteristic of the Rubik’s cube is simulated, the binary sequence of pixel values is stored at eight vertices of the cube, the cube is rotated according to the key value, and the changed 8 new binary numbers are XOR operated with the random sequence to obtain the new pixel value. The algorithm in this paper is applied to network transmission, which can effectively prevent data eavesdropping, tampering and forgery, ensure communication security",
+        "pdf_url": "uploads/paper/1769492818974-刘建萌-ALEXANDRIA ENGINEERING JOURNAL-Research on cloud dynamic publi....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "A privacy protection scheme for biological characteristics based on 4D  hyperchaos and matrix transformation",
+        "title_cn": "基于四维超混沌与矩阵变换的生物特征隐私保护方案",
+        "authors": "杨立钰臻",
+        "journal": "Journal of Information Security and Applications",
+        "sci": "SCI 三区",
+        "if": "3.7",
+        "abstract": "In recent years, biometrics have been widely used in areas such as access control, healthcare, finance and the Internet of Things (IoT). However, due to the uniqueness and immutability of biometric data, it poses a serious privacy risk once leaked. To address these challenges, this paper proposes an improved biometric image encryption scheme. We enhance the classical three-dimensional Chen’s chaotic system into a four dimensional model to take full advantage of its high sensitivity and stochasticity. By integrating Latin matrices and semi-tensor products, we develop a novel encryption algorithm designed to protect multimodal biometrics. The method overcomes the instability of traditional cryptographic algorithms and ensures robust protection of biometric data when processing different images such as face, fingerprint, palmprint and iris. Various performance evaluations are also conducted, in which the image encryption time reaches 0.071s, the UACI values of the ciphertext images are close to 99.6094%, and the information entropy of the ciphertext images reaches 7.9980. The experimental results show that the algorithm has excellent encryption, security, and efficiency. This method provides a reliable solution for securing biometric data in an increasingly complex digital environment.",
+        "pdf_url": "uploads/paper/1769435597639-杨立钰臻-Journal of Information Security and Applications-A privacy pr....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "High capacity reversible medical image protection scheme based on chaos-fractal driven dual hiding",
+        "title_cn": "基于混沌分形驱动双重隐藏的高容量可逆医学图像保护方案",
+        "authors": "李姝萍",
+        "journal": "Chaos, Solitons and Fractals",
+        "sci": "SCI 一区",
+        "if": "5.6",
+        "abstract": "With the rapid development of science and technology, the medical sector has progressively entered the digital era, where medical images play a key role in telemedicine and clinical diagnosis. However, medical images contain substantial sensitive information, which is prone to privacy risks during transmission and sharing. In this paper, a high-capacity reversible data hiding in encrypted image (RDHEI) strategy based on three-dimensional fractal structure and two-dimensional chaotic map is proposed to address the problems of low embedding capacity and image quality degradation in existing RDHEI methods. First, a 2D chaotic map is designed to enhance chaotic properties and key sensitivity. Second, a three-dimensional fractal structure is constructed for complex scrambling operations to increase the unpredictability of image encryption. Next, a three-dimensional fractal-weight fusion embedding method is proposed by introducing dynamic weights during the scrambling process to achieve synchronous embedding of secret information. Finally, a bit-level diffusion algorithm is designed on the basis of pixel neighborhood structure to enhance the security and anti-attack capabilities of encrypted images. Experimental results show that the proposed method achieves lossless image restoration while exhibiting high embedding capacity and good security, and is suitable for protecting image privacy in telemedicine applications.",
+        "pdf_url": "uploads/paper/1770206743444-李姝萍-Chaos, Solitons and Fractals-High-capacity reversible medical ....pdf"
+      },
+      {
+        "year": "2025",
+        "title": "Post-quantum era: A new data privacy protection scheme combining static circular dispersion scramble and chaotic cryptography",
+        "title_cn": "后量子时代：结合静态环形离散置乱与混沌密码学的新型数据隐私保护方案",
+        "authors": "吴则睿",
+        "journal": "Physica Scripta",
+        "sci": "SCI 三区",
+        "if": "2.6",
+        "abstract": "With the rapid development of science and technology, the medical sector has progressively entered the digital era, where medical images play a key role in telemedicine and clinical diagnosis. However, medical images contain substantial sensitive information, which is prone to privacy risks during transmission and sharing. In this paper, a high-capacity reversible data hiding in encrypted image (RDHEI) strategy based on three-dimensional fractal structure and two-dimensional chaotic map is proposed to address the problems of low embedding capacity and image quality degradation in existing RDHEI methods. First, a 2D chaotic map is designed to enhance chaotic properties and key sensitivity. Second, a three-dimensional fractal structure is constructed for complex scrambling operations to increase the unpredictability of image encryption. Next, a three-dimensional fractal-weight fusion embedding method is proposed by introducing dynamic weights during the scrambling process to achieve synchronous embedding of secret information. Finally, a bit-level diffusion algorithm is designed on the basis of pixel neighborhood structure to enhance the security and anti-attack capabilities of encrypted images. Experimental results show that the proposed method achieves lossless image restoration while exhibiting high embedding capacity and good security, and is suitable for protecting image privacy in telemedicine applications.",
+        "pdf_url": "data/paper/吴则睿-Physica Scripta.pdf"
+      }
+    ],
+    "projects": [
+      {
+        "title": "国家自然科学基金重点项目",
+        "id": "62XXXXXX",
+        "content": "面向 2030 的智能感知计算架构研究。",
+        "period": "2023 - 2026",
+        "status": "ongoing"
+      }
+    ],
+    "ip": [
+      {
+        "title": "一种基于自注意力机制的图像增强方法",
+        "owners": "张某某",
+        "status": "已授权",
+        "year": "2025",
+        "description": "本专利提供了一种能在低光照环境下自动修复图像色彩的算法系统。"
+      }
+    ]
+  },
+  "competitions": [
+    {
+      "year": "2025",
+      "award": "国家级一等奖",
+      "comp_level": "国家级",
+      "title": "第十四届“挑战杯”中国大学生创业计划竞赛",
+      "team": "高畅、张研、李本",
+      "description": "参赛项目《智慧医疗：基于可逆信息隐藏的图像保护系统》在全国决赛中获得金奖。该项目利用先进的加密技术保障医疗数据安全...",
+      "img": "uploads/image/1770397464140-截屏2025-09-16 09.13.13.png"
+    },
+    {
+      "year": "2024",
+      "award": "省部级一等奖",
+      "comp_level": "省部级",
+      "title": "全国大学生数学建模竞赛",
+      "team": "赵六、钱七",
+      "description": "针对复杂网络环境下的数据传输效率问题，团队提出了新型数学模型...",
+      "img": ""
+    }
+  ]
+}

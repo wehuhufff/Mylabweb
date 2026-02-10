@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>实验室新闻 - 信安联盟实验室</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body> 
+   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">信安联盟实验室</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="pi.html">导师介绍</a></li>
+                <li class="nav-item"><a class="nav-link" href="research.html">科研成果</a></li>
+                <li class="nav-item"><a class="nav-link" href="competitions.html">竞赛成果</a></li>
+                <li class="nav-item"><a class="nav-link" href="members.html">团队成员</a></li>
+                <li class="nav-item"><a class="nav-link" href="news.html">实验室新闻</a></li> 
+                <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <div class="container my-5 py-3">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-dark">实验室新闻</h1>
+            <p class="text-secondary">News & Events</p>
+            <div style="width: 50px; height: 4px; background: var(--academic-blue); margin: 15px auto; border-radius: 2px;"></div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-3 mb-4 mb-lg-0">
+                <div class="sticky-top" style="top: 100px; z-index: 10;">
+                    <div class="modern-card p-4"> <div class="mb-4 pb-2 border-bottom">
+                            <h5 class="fw-bold text-dark m-0">
+                                <i class="bi bi-funnel-fill me-2 text-primary"></i>筛选
+                            </h5>
+                        </div>
+                        <div id="year-filter" class="d-flex flex-column gap-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="team-section-header d-flex justify-content-between align-items-end">
+                    <h2 class="team-section-title">
+                        <i class="bi bi-megaphone-fill me-2 text-primary"></i>动态列表
+                    </h2>
+                    <span class="text-muted small mb-1 bg-light px-2 py-1 rounded">
+                        共 <span id="news-count" class="fw-bold text-primary">0</span> 条记录
+                    </span>
+                </div>
+                
+                <div class="d-flex flex-column gap-3 mb-5" id="news-list-full"></div>
+                <nav><ul class="pagination justify-content-center" id="news-pagination"></ul></nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="infoModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold ps-2" id="modalTitle">详情内容</h5>
+                    <button type="button" class="btn-close m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5 pt-2">
+                    <div id="modalContent" class="fs-6 text-secondary" style="line-height: 1.8;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-unified">
+        <div class="container text-center"><p class="mb-0 small text-white-50"></p></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

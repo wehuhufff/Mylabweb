@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验室智能管理后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/jsoneditor/9.10.0/jsoneditor.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --sidebar-width: 260px; 
+            --primary-color: #4e73df; 
+            --secondary-bg: #f8f9fc;
+            --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        body { background-color: var(--secondary-bg); font-family: 'Nunito', -apple-system, sans-serif; overflow-x: hidden; }
+        
+        /* 登录页 */
+        .login-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #4e73df 0%, #224abe 100%); }
+        .login-card { width: 100%; max-width: 400px; padding: 3rem; border-radius: 1rem; background: white; box-shadow: 0 1rem 3rem rgba(0,0,0,0.2); border: none; }
+
+        /* 侧边栏 */
+        #sidebar-wrapper { min-height: 100vh; width: var(--sidebar-width); background: #fff; border-right: 1px solid #e3e6f0; position: fixed; z-index: 100; transition: all 0.3s; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+        .sidebar-brand { padding: 1.5rem; font-size: 1.2rem; font-weight: 800; color: var(--primary-color); letter-spacing: 0.05rem; display: flex; align-items: center; }
+        .list-group-item { border: none; padding: 1rem 1.5rem; color: #858796; font-weight: 600; transition: 0.2s; border-left: 4px solid transparent; }
+        .list-group-item:hover { background-color: #f8f9fc; color: var(--primary-color); }
+        .list-group-item.active { background-color: #f1f5fe; color: var(--primary-color); border-left-color: var(--primary-color); }
+        .list-group-item i { width: 25px; text-align: center; margin-right: 10px; font-size: 1.1em; }
+
+        /* 内容区 */
+        #page-content-wrapper { width: 100%; padding-left: var(--sidebar-width); min-height: 100vh; }
+        .main-content { padding: 2rem; }
+        
+        /* 卡片优化 */
+        .card { border: none; box-shadow: var(--card-shadow); border-radius: 0.75rem; margin-bottom: 2rem; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); }
+        .card-header { background: #fff; border-bottom: 1px solid #e3e6f0; padding: 1.25rem 1.5rem; font-weight: 700; color: #4e73df; border-top-left-radius: 0.75rem !important; border-top-right-radius: 0.75rem !important; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* 表格优化 */
+        .table { margin-bottom: 0; }
+        .table th { border-top: none; color: #858796; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+        .table td { vertical-align: middle; color: #5a5c69; }
+        .img-thumbnail-small { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #eaecf4; cursor: pointer; transition: transform 0.2s; }
+        .img-thumbnail-small:hover { transform: scale(1.5); z-index: 10; }
+        
+        /* 按钮优化 */
+        .btn-primary { background-color: #4e73df; border-color: #4e73df; box-shadow: 0 2px 5px rgba(78, 115, 223, 0.3); }
+        .btn-primary:hover { background-color: #2e59d9; border-color: #2653d4; }
+        .action-btn { width: 34px; height: 34px; padding: 0; line-height: 32px; border-radius: 50%; transition: all 0.2s; }
+        .page-header-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .page-title { font-size: 1.5rem; font-weight: 700; color: #5a5c69; }
+        #jsoneditor { height: 650px; border: 1px solid #e3e6f0; border-radius: 0.5rem; overflow: hidden; }
+
+        /* Loading 遮罩 */
+        #loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 9999; display: none; justify-content: center; align-items: center; flex-direction: column; }
+        
+        /* --- 裁剪器专用样式 --- */
+        .cropper-container-box { height: 400px; background-color: #f8f9fc; border: 2px dashed #dee2e6; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        .preview-circle { width: 130px; height: 130px; border-radius: 50%; overflow: hidden; border: 3px solid #4e73df; margin: 0 auto; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .preview-square { width: 100%; height: 200px; overflow: hidden; border: 1px solid #ddd; margin-bottom: 10px; }
+        /* 通用图片预览框 */
+        .input-img-preview { max-height: 100px; max-width: 100%; margin-top: 10px; border-radius: 8px; display: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <div id="loading-overlay">
+        <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+        <h5 class="text-secondary fw-bold" id="loading-text">处理中...</h5>
+    </div>
+
+    <div id="login-section" class="login-container">
+        <div class="login-card text-center">
+            <div class="mb-4"><i class="bi bi-hexagon-fill text-primary" style="font-size: 3.5rem;"></i></div>
+            <h3 class="mb-4 fw-bold text-dark">管理员登录</h3>
+            <div class="form-floating mb-3"><input type="text" class="form-control" id="username" placeholder="name"><label>账号</label></div>
+            <div class="form-floating mb-4"><input type="password" class="form-control" id="password" placeholder="pass"><label>密码</label></div>
+            <button class="btn btn-primary w-100 py-3 fw-bold btn-lg" onclick="login()">进入系统</button>
+        </div>
+    </div>
+
+    <div id="admin-section" style="display:none;">
+        <div id="wrapper">
+            <div id="sidebar-wrapper">
+                <div class="sidebar-brand"><i class="bi bi-robot me-2"></i>MyLab Admin</div>
+                <div class="list-group list-group-flush mt-3">
+                    <a class="list-group-item list-group-item-action active" onclick="switchTab('home', this)"><i class="bi bi-house-door-fill"></i> 首页设置</a>
+                    <a class="list-group-item list-group-item-action" onclick="switchTab('pi', this)"><i class="bi bi-person-circle"></i> 导师信息</a>
+                    <a class="list-group-item list-group-item-action" onclick="switchTab('contact', this)"><i class="bi bi-geo-alt-fill"></i> 联系设置</a>
+                    <a class="list-group-item list-group-item-action" onclick="switchTab('news', this)"><i class="bi bi-newspaper"></i> 新闻动态</a>
+                    <a class="list-group-item list-group-item-action" onclick="switchTab('activities', this)"><i class="bi bi-images"></i> 实验室风采</a>
+                    <a class="list-group-item list-group-item-action" onclick="switchTab('members', this)"><i class="bi bi-people-fill"></i> 团队成员</a>
+                    <a class="list-group-item list-group-item-action" onclick="switchTab('research', this)"><i class="bi bi-journal-richtext"></i> 科研成果</a>
+                    <a class="list-group-item list-group-item-action" onclick="switchTab('competitions', this)"><i class="bi bi-trophy-fill"></i> 竞赛成果</a>
+                    <div class="mt-4 border-top pt-3">
+                        <a class="list-group-item list-group-item-action" onclick="switchTab('json', this)"><i class="bi bi-code-slash"></i> 高级模式</a>
+                        <a class="list-group-item list-group-item-action text-danger" style="cursor: pointer;" onclick="showLogoutConfirmation()"><i class="bi bi-box-arrow-right"></i> 退出登录</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-content-wrapper">
+                <div class="main-content">
+                    
+                    <div id="tab-home" class="content-tab">
+                        <div class="page-header-container"><h1 class="page-title">首页设置</h1><button class="btn btn-primary btn-lg" onclick="saveIntroConfig()"><i class="bi bi-save2 me-2"></i>保存设置</button></div>
+                        <div class="card mb-4 shadow-sm border-0 rounded-4">
+                            <div class="card-header bg-white fw-bold py-3 rounded-top-4 border-bottom"><i class="bi bi-info-circle-fill me-2 text-primary"></i>实验室简介配置</div>
+                            <div class="card-body p-4">
+                                <form id="intro-form">
+                                    <div class="mb-4"><label class="form-label fw-bold">简介文字</label><textarea id="intro-text" class="form-control" rows="6" placeholder="请输入实验室简介..."></textarea><div class="form-text text-muted">支持换行显示。</div></div>
+                                    <div class="mb-4 p-3 bg-white rounded border border-warning-subtle">
+                                        <div class="form-check form-switch d-flex align-items-center"><input class="form-check-input me-3" type="checkbox" id="intro-show-img" style="width: 3em; height: 1.5em; cursor: pointer;"><label class="form-check-label fw-bold pt-1" for="intro-show-img">在首页显示图片</label></div>
+                                    </div>
+                                    <div class="mb-4"><label class="form-label fw-bold">简介展示图片</label><div class="d-flex align-items-end gap-3 p-3 bg-light rounded-3 border"><img id="intro-img-preview" src="images/lab_env.jpg" class="rounded border shadow-sm bg-white" style="width: 160px; height: 100px; object-fit: cover;"><div class="flex-grow-1"><label for="intro-img-input" class="form-label small fw-bold text-secondary">更换图片</label><input type="file" id="intro-img-input" class="form-control" accept="image/*" onchange="previewIntroImage(this)"><div class="form-text">支持 jpg, png 格式。</div></div></div></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-pi" class="content-tab" style="display:none;">
+                        <div class="page-header-container"><h1 class="page-title">导师信息管理</h1><button class="btn btn-primary btn-lg" onclick="saveOnlyPI()"><i class="bi bi-save2 me-2"></i>保存导师信息</button></div>
+                        <div class="card"><div class="card-header">基本资料</div><div class="card-body"><div class="row g-3">
+                            <div class="col-md-6"><label class="form-label text-muted small fw-bold">姓名</label><input type="text" id="pi-name" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label text-muted small fw-bold">头衔</label><input type="text" id="pi-title" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label text-muted small fw-bold">邮箱</label><input type="text" id="pi-email" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label text-muted small fw-bold">办公室</label><input type="text" id="pi-office" class="form-control"></div>
+                            <div class="col-12"><label class="form-label text-muted small fw-bold">个人简介</label><textarea id="pi-bio" class="form-control" rows="5"></textarea></div>
+                        </div></div></div>
+                        <div class="card"><div class="card-header">招生信息 (每行一条)</div><div class="card-body"><textarea id="pi-recruitment" class="form-control" rows="5"></textarea></div></div>
+                    </div>
+
+                    <div id="tab-contact" class="content-tab" style="display:none;">
+                        <div class="page-header-container"><h1 class="page-title">联系设置</h1><button class="btn btn-primary btn-lg" onclick="saveOnlyContact()"><i class="bi bi-save2 me-2"></i>保存联系设置</button></div>
+                        <div class="card"><div class="card-body"><div class="row g-4">
+                            <div class="col-md-6"><label class="form-label fw-bold">实验室名称</label><input type="text" id="comm-name" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label fw-bold">版权年份</label><input type="text" id="comm-copy" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label fw-bold">联系邮箱</label><input type="text" id="comm-email" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label fw-bold">简短地址</label><input type="text" id="comm-addr" class="form-control"></div>
+                            <div class="col-12"><label class="form-label fw-bold">详细地址</label><input type="text" id="comm-full" class="form-control"></div>
+                            <div class="col-12"><label class="form-label fw-bold">地图链接 (src)</label><input type="text" id="comm-map" class="form-control font-monospace text-muted"></div>
+                        </div></div></div>
+                    </div>
+
+                    <div id="tab-news" class="content-tab" style="display:none;">
+                        <div class="page-header-container"><h1 class="page-title">新闻动态</h1><button class="btn btn-success" onclick="openModal('newsModal')"><i class="bi bi-plus-lg me-2"></i>发布新闻</button></div>
+                        <div class="card"><div class="card-body p-0"><table class="table table-hover"><thead class="bg-light"><tr><th class="ps-4">日期</th><th>标题</th><th class="text-end pe-4">操作</th></tr></thead><tbody id="news-list"></tbody></table></div></div>
+                    </div>
+
+                    <div id="tab-activities" class="content-tab" style="display:none;">
+                        <div class="page-header-container"><h1 class="page-title">实验室风采</h1><button class="btn btn-success" onclick="openModal('activityModal')"><i class="bi bi-plus-lg me-2"></i>新增活动</button></div>
+                        <div class="card"><div class="card-body p-0"><table class="table table-hover"><thead class="bg-light"><tr><th class="ps-4">封面</th><th>活动信息</th><th class="text-end pe-4">操作</th></tr></thead><tbody id="activity-list"></tbody></table></div></div>
+                    </div>
+
+                    <div id="tab-members" class="content-tab" style="display:none;">
+                        <div class="page-header-container"><h1 class="page-title">团队成员</h1><button class="btn btn-success" onclick="openModal('memberModal')"><i class="bi bi-person-plus-fill me-2"></i>新增成员</button></div>
+                        <div class="row g-3" id="member-grid"></div>
+                    </div>
+
+                    <div id="tab-research" class="content-tab" style="display:none;">
+                        <div class="page-header-container"><h1 class="page-title">科研成果</h1></div>
+                        <div class="card mb-4"><div class="card-header bg-white text-primary"><i class="bi bi-file-earmark-text me-2"></i>发表论文 <button class="btn btn-sm btn-outline-primary ms-auto" onclick="openModal('paperModal')">新增论文</button></div><div class="card-body p-0"><table class="table table-hover mb-0"><tbody id="paper-list"></tbody></table></div></div>
+                        <div class="card mb-4"><div class="card-header bg-white text-success"><i class="bi bi-kanban me-2"></i>科研项目 <button class="btn btn-sm btn-outline-success ms-auto" onclick="openModal('projectModal')">新增项目</button></div><div class="card-body p-0"><table class="table table-hover mb-0"><tbody id="project-list"></tbody></table></div></div>
+                        <div class="card"><div class="card-header bg-white text-warning"><i class="bi bi-award me-2"></i>专利/软著 <button class="btn btn-sm btn-outline-warning ms-auto" onclick="openModal('ipModal')">新增专利</button></div><div class="card-body p-0"><table class="table table-hover mb-0"><tbody id="ip-list"></tbody></table></div></div>
+                    </div>
+
+                    <div id="tab-competitions" class="content-tab" style="display:none;">
+                         <div class="page-header-container"><h1 class="page-title">竞赛成果</h1><button class="btn btn-success" onclick="openModal('compModal')"><i class="bi bi-trophy-fill me-2"></i>新增奖项</button></div>
+                        <div class="card"><div class="card-body p-0"><table class="table table-hover"><thead class="bg-light"><tr><th class="ps-4">年份</th><th>奖项信息</th><th class="text-end pe-4">操作</th></tr></thead><tbody id="comp-list"></tbody></table></div></div>
+                    </div>
+
+                    <div id="tab-json" class="content-tab" style="display:none;">
+                        <div class="page-header-container"><h1 class="page-title text-danger">高级模式 (JSON)</h1><button class="btn btn-danger" onclick="saveJsonOnly()"><i class="bi bi-exclamation-triangle-fill me-2"></i>覆盖保存</button></div>
+                        <div id="jsoneditor"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="memberModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">成员资料编辑</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="mem-idx">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="row g-3">
+                                <div class="col-6"><label class="small text-muted fw-bold">姓名</label><input type="text" id="mem-name" class="form-control"></div>
+                                <div class="col-6"><label class="small text-muted fw-bold">年级</label><input type="text" id="mem-grade" class="form-control"></div>
+                                <div class="col-6"><label class="small text-muted fw-bold">类型</label><select id="mem-type" class="form-select"><option value="grad">研究生</option><option value="undergrad">本科生</option></select></div>
+                                <div class="col-6"><label class="small text-muted fw-bold">状态</label><select id="mem-status" class="form-select"><option value="current">在读</option><option value="alumni">毕业</option></select></div>
+                                <div class="col-12"><label class="small text-muted fw-bold">研究方向</label><input type="text" id="mem-research" class="form-control"></div>
+                                <div class="col-12"><label class="small text-muted fw-bold">论文成果</label><textarea id="mem-papers" class="form-control" rows="2"></textarea></div>
+                                <div class="col-12"><label class="small text-muted fw-bold">参与项目</label><textarea id="mem-projects" class="form-control" rows="2"></textarea></div>
+                                <div class="col-12"><label class="small text-muted fw-bold">参与竞赛</label><textarea id="mem-competitions" class="form-control" rows="2" placeholder="输入竞赛信息，逗号分隔"></textarea></div>
+                                <div class="col-12"><label class="small text-muted fw-bold">毕业去向</label><input type="text" id="mem-dest" class="form-control"></div>
+                                <input type="hidden" id="mem-img">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7 border-start">
+                            <label class="small text-muted fw-bold mb-2 d-block">头像设置 (自动裁剪为 1:1 正方形)</label>
+                            <div class="cropper-container-box mb-3">
+                                <img id="crop-image-target" src="" style="max-width: 100%; display: none;">
+                                <div id="crop-placeholder" class="text-center text-muted">
+                                    <i class="bi bi-image fs-1 d-block mb-2"></i><p>点击下方按钮选择图片</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between bg-light p-3 rounded">
+                                <div>
+                                    <button class="btn btn-outline-primary me-2" onclick="document.getElementById('file-upload-mem').click()"><i class="bi bi-upload me-1"></i> 选择图片</button>
+                                    <input type="file" id="file-upload-mem" hidden accept="image/*" onchange="initCropper(this)">
+                                </div>
+                                <div class="text-center"><div class="preview-circle overflow-hidden"></div> <small class="d-block mt-1 fw-bold text-primary">效果预览</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button class="btn btn-light" data-bs-dismiss="modal">取消</button>
+                    <button class="btn btn-primary px-4" onclick="cropAndSaveMember()">保存并同步</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="activityModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">活动编辑</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="act-idx"><div class="mb-3"><label>标题</label><input type="text" id="act-title" class="form-control"></div><div class="mb-3"><label>日期</label><input type="date" id="act-date" class="form-control"></div><div class="mb-3"><label>封面图</label><div class="input-group"><input type="text" id="act-img" class="form-control" oninput="previewImage(this.value, 'act-img-prev')"><button class="btn btn-outline-secondary" onclick="triggerUpload(this)">上传</button><input type="file" hidden onchange="uploadFile(this)"></div><img id="act-img-prev" class="input-img-preview" src=""></div><div class="mb-3"><label>简述</label><textarea id="act-desc" class="form-control" rows="2"></textarea></div><div class="mb-3"><label>详情</label><textarea id="act-content" class="form-control" rows="3"></textarea></div></div><div class="modal-footer border-0 pt-0"><button class="btn btn-light" data-bs-dismiss="modal">取消</button><button class="btn btn-primary px-4" onclick="saveActivity()">保存并同步</button></div></div></div></div>
+    <div class="modal fade" id="newsModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">新闻编辑</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="news-idx"><div class="mb-3"><label>日期</label><input type="date" id="news-date" class="form-control"></div><div class="mb-3"><label>标题</label><input type="text" id="news-title" class="form-control"></div><div class="mb-3"><label>内容</label><textarea id="news-content" class="form-control" rows="5"></textarea></div></div><div class="modal-footer border-0 pt-0"><button class="btn btn-light" data-bs-dismiss="modal">取消</button><button class="btn btn-primary px-4" onclick="saveNews()">保存并同步</button></div></div></div></div>
+    <div class="modal fade" id="paperModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">论文录入</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="pap-idx"><div class="row g-3"><div class="col-md-2"><label class="form-label text-muted small fw-bold">年份</label><input type="number" id="pap-year" class="form-control"></div><div class="col-md-10"><label class="form-label text-muted small fw-bold">论文标题</label><input type="text" id="pap-title" class="form-control"></div><div class="col-12"><label class="form-label text-muted small fw-bold">中文翻译</label><input type="text" id="pap-title-cn" class="form-control"></div><div class="col-12"><label class="form-label text-muted small fw-bold">作者列表</label><input type="text" id="pap-authors" class="form-control"></div><div class="col-md-4"><label class="form-label text-muted small fw-bold">期刊/会议</label><input type="text" id="pap-journal" class="form-control"></div><div class="col-md-3"><label class="form-label text-muted small fw-bold">类型</label><select id="pap-type" class="form-select" onchange="updatePaperRankOptions()"><option value="SCI">SCI</option><option value="CCF">CCF</option><option value="OTHER">其他</option></select></div><div class="col-md-3"><label class="form-label text-muted small fw-bold">分区</label><select id="pap-rank" class="form-select"></select></div><div class="col-md-2 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pap-is-top"><label class="form-check-label small fw-bold" for="pap-is-top">Top</label></div></div><div class="col-md-4"><label class="form-label text-muted small fw-bold">IF</label><input type="number" step="0.1" id="pap-if" class="form-control"></div><div class="col-12"><label class="form-label text-muted small fw-bold">摘要</label><textarea id="pap-abstract" class="form-control" rows="3"></textarea></div><div class="col-12"><label class="form-label text-muted small fw-bold">PDF</label><div class="input-group"><input type="text" id="pap-pdf" class="form-control"><button class="btn btn-outline-secondary" onclick="triggerUpload(this)">上传</button><input type="file" hidden onchange="uploadFile(this)"></div></div></div></div><div class="modal-footer border-0 pt-0"><button class="btn btn-light" data-bs-dismiss="modal">取消</button><button class="btn btn-primary px-4" onclick="savePaper()">保存</button></div></div></div></div>
+    <div class="modal fade" id="projectModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0"><h5 class="modal-title fw-bold">项目</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="proj-idx"><div class="mb-2"><label>名称</label><input type="text" id="proj-title" class="form-control"></div><div class="mb-2"><label>编号</label><input type="text" id="proj-id" class="form-control"></div><div class="mb-2"><label>时间</label><input type="text" id="proj-period" class="form-control"></div><div class="mb-2"><label>状态</label><select id="proj-status" class="form-select"><option value="ongoing">进行中</option><option value="finished">已结题</option></select></div><div class="mb-2"><label>内容</label><textarea id="proj-content" class="form-control"></textarea></div></div><div class="modal-footer border-0"><button class="btn btn-primary" onclick="saveProject()">保存</button></div></div></div></div>
+    <div class="modal fade" id="ipModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0"><h5 class="modal-title fw-bold">专利</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="ip-idx"><div class="mb-2"><label>名称</label><input type="text" id="ip-title" class="form-control"></div><div class="mb-2"><label>所有人</label><input type="text" id="ip-owners" class="form-control"></div><div class="mb-2"><label>年份</label><input type="text" id="ip-year" class="form-control"></div><div class="mb-2"><label>状态</label><input type="text" id="ip-status" class="form-control"></div><div class="mb-2"><label>描述</label><textarea id="ip-desc" class="form-control"></textarea></div></div><div class="modal-footer border-0"><button class="btn btn-primary" onclick="saveIp()">保存</button></div></div></div></div>
+    <div class="modal fade" id="compModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header border-0"><h5 class="modal-title fw-bold">竞赛</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="comp-idx"><div class="mb-3"><label class="small fw-bold">年份</label><input type="text" id="comp-year" class="form-control"></div><div class="row mb-3"><div class="col-md-4"><label class="small fw-bold">竞赛级别</label><select id="comp-comp-level" class="form-select"><option value="国际级">国际级</option><option value="国家级">国家级</option><option value="省部级">省部级</option><option value="校级">校级</option></select></div><div class="col-md-4"><label class="small fw-bold">获奖级别</label><select id="comp-award-level" class="form-select"><option value="国际级">国际级</option><option value="国家级">国家级</option><option value="省部级">省部级</option><option value="校级">校级</option></select></div><div class="col-md-4"><label class="small fw-bold">获奖等级</label><select id="comp-rank" class="form-select"><option value="特等奖">特等奖</option><option value="一等奖">一等奖</option><option value="二等奖">二等奖</option><option value="三等奖">三等奖</option><option value="金奖">金奖</option><option value="银奖">银奖</option><option value="铜奖">铜奖</option><option value="优秀奖">优秀奖</option></select></div></div><div class="mb-3"><label class="small fw-bold">证书图片</label><div class="input-group"><input type="text" id="comp-img" class="form-control" oninput="previewImage(this.value, 'comp-img-prev')"><button class="btn btn-outline-secondary" onclick="triggerUpload(this)">上传</button><input type="file" hidden onchange="uploadFile(this)"></div><img id="comp-img-prev" class="input-img-preview" src=""></div><div class="mb-3"><label class="small fw-bold">名称</label><input type="text" id="comp-title" class="form-control"></div><div class="mb-3"><label class="small fw-bold">团队</label><input type="text" id="comp-team" class="form-control"></div><div class="mb-3"><label class="small fw-bold">描述</label><textarea id="comp-desc" class="form-control" rows="4"></textarea></div></div><div class="modal-footer border-0"><button class="btn btn-primary w-100" onclick="saveComp()">保存</button></div></div></div></div>
+    <div class="modal fade" id="logoutModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow-lg"><div class="modal-header border-0"><h5 class="modal-title fw-bold text-danger"><i class="bi bi-exclamation-circle-fill me-2"></i>退出系统</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body py-4"><p>确定要退出管理员系统吗？</p></div><div class="modal-footer border-0 bg-light rounded-bottom"><button type="button" class="btn btn-light" data-bs-dismiss="modal">取消</button><button type="button" class="btn btn-outline-danger" onclick="handleLogout(false)">直接退出</button><button type="button" class="btn btn-success" onclick="handleLogout(true)">保存并退出</button></div></div></div></div>
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1100"><div id="toast" class="toast align-items-center text-white bg-success border-0 shadow"><div class="d-flex"><div class="toast-body fs-6">保存成功</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsoneditor/9.10.0/jsoneditor.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+    let globalData = {};
+    let editor = null;
+    let cropper = null; 
+
+    document.addEventListener('DOMContentLoaded', () => { fetch('/api/check-auth').then(r => r.json()).then(d => { if (d.isLoggedIn) init(); }); });
+    function login() { const u = document.getElementById('username').value, p = document.getElementById('password').value; toggleLoading(true, "登录中..."); fetch('/api/login', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})}).then(r=>r.json()).then(d=>{ toggleLoading(false); if(d.success) init(); else alert(d.message); }); }
+    function init() { document.getElementById('login-section').style.display = 'none'; document.getElementById('admin-section').style.display = 'block'; loadData(); }
+    function loadData() { toggleLoading(true, "同步数据中..."); fetch('/api/data').then(r => r.json()).then(d => { globalData = d; initJsonEditor(); renderAllModules(); const lastTab = localStorage.getItem('activeTab') || 'home'; switchTab(lastTab, null, false); toggleLoading(false); }); }
+    function renderAllModules() { renderHome(); renderPI(); renderContact(); renderNews(); renderActivities(); renderMembers(); renderResearch(); renderCompetitions(); }
+    function initCropper(input) { const file = input.files[0]; if (!file) return; const img = document.getElementById('crop-image-target'); const placeholder = document.getElementById('crop-placeholder'); const reader = new FileReader(); reader.onload = function(e) { if (cropper) { cropper.destroy(); cropper = null; } img.src = e.target.result; img.style.display = 'block'; placeholder.style.display = 'none'; document.querySelector('.preview-circle').innerHTML = ''; cropper = new Cropper(img, { aspectRatio: 1, viewMode: 1, preview: '.preview-circle', autoCropArea: 0.8 }); }; reader.readAsDataURL(file); }
+    function cropAndSaveMember() { if (cropper) { toggleLoading(true, "正在处理头像..."); cropper.getCroppedCanvas({ width: 300, height: 300 }).toBlob((blob) => { const fd = new FormData(); fd.append('file', blob, 'avatar-' + Date.now() + '.jpg'); fetch('/api/upload', { method: 'POST', body: fd }).then(r => r.json()).then(d => { if (d.success) { document.getElementById('mem-img').value = d.url; cropper.destroy(); cropper = null; saveMember(); } else { alert('图片上传失败'); toggleLoading(false); } }); }, 'image/jpeg', 0.9); } else { saveMember(); } }
+    function previewImage(url, id) { const img = document.getElementById(id); if (url) { img.src = url; img.style.display = 'block'; } else { img.style.display = 'none'; } }
+    function previewIntroImage(input) { if (input.files && input.files[0]) { const reader = new FileReader(); reader.onload = function(e) { document.getElementById('intro-img-preview').src = e.target.result; }; reader.readAsDataURL(input.files[0]); } }
+    function pushDataToServer() { toggleLoading(true, "保存中..."); fetch('/api/save', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(globalData)}).then(r=>r.json()).then(d => { if (d.success) { const t = new bootstrap.Toast(document.getElementById('toast')); t.show(); loadData(); } else { alert('保存失败'); toggleLoading(false); } }); }
+    function switchTab(tabName, el = null, saveHistory = true) { document.querySelectorAll('.content-tab').forEach(d => d.style.display='none'); document.getElementById('tab-'+tabName).style.display='block'; const links = document.querySelectorAll('#sidebar-wrapper .list-group-item'); links.forEach(i => i.classList.remove('active')); if (el) el.classList.add('active'); else { const targetLink = [...links].find(l => l.getAttribute('onclick').includes(`'${tabName}'`)); if(targetLink) targetLink.classList.add('active'); } if(tabName === 'json' && editor) editor.set(globalData); if (saveHistory) localStorage.setItem('activeTab', tabName); }
+    async function saveIntroConfig() { const text = document.getElementById('intro-text').value; const fileInput = document.getElementById('intro-img-input'); const showImg = document.getElementById('intro-show-img').checked; toggleLoading(true, "保存中..."); try { let finalImgPath = globalData.index.intro_img; if (fileInput.files.length > 0) { const formData = new FormData(); formData.append('file', fileInput.files[0]); const uploadRes = await fetch('/api/upload', { method: 'POST', body: formData }); const uploadResult = await uploadRes.json(); if (uploadResult.success) { finalImgPath = uploadResult.url; } else { throw new Error('图片上传失败'); } } globalData.index.intro = text; globalData.index.intro_img = finalImgPath; globalData.index.show_intro_img = showImg; const res = await fetch('/api/save', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(globalData)}); const d = await res.json(); if (d.success) { const t = new bootstrap.Toast(document.getElementById('toast')); t.show(); loadData(); } else { alert('保存失败'); toggleLoading(false); } } catch (err) { alert("保存失败：" + err.message); toggleLoading(false); } }
+    function saveOnlyPI() { updatePIData(); pushDataToServer(); }
+    function saveOnlyContact() { updateContactData(); pushDataToServer(); }
+    function saveJsonOnly() { try { globalData = editor.get(); pushDataToServer(); } catch(e){alert('JSON Error'); toggleLoading(false);} }
+    function saveItem(path, idxStr, item) { let arr = getNestedData(path); if(!arr) { const keys=path.split('.'); let obj=globalData; for(let i=0;i<keys.length-1;i++) obj=obj[keys[i]]; obj[keys[keys.length-1]]=[]; arr=obj[keys[keys.length-1]]; } const idx = parseInt(idxStr); if (idx === -1 || isNaN(idx)) arr.unshift(item); else arr[idx] = item; document.querySelectorAll('.modal.show').forEach(m => bootstrap.Modal.getInstance(m).hide()); pushDataToServer(); }
+    
+    function renderHome() { const idx = globalData.index || {}; document.getElementById('intro-text').value = idx.intro || ''; if (idx.intro_img) { document.getElementById('intro-img-preview').src = idx.intro_img; } document.getElementById('intro-show-img').checked = idx.show_intro_img !== false; }
+    function renderPI() { const pi = globalData.pi; document.getElementById('pi-name').value = pi.name; document.getElementById('pi-title').value = pi.title; document.getElementById('pi-email').value = pi.email; document.getElementById('pi-office').value = pi.office; document.getElementById('pi-bio').value = pi.bio; document.getElementById('pi-recruitment').value = (pi.recruitment||[]).join('\n'); }
+    function updatePIData() { globalData.pi = { ...globalData.pi, name: document.getElementById('pi-name').value, title: document.getElementById('pi-title').value, email: document.getElementById('pi-email').value, office: document.getElementById('pi-office').value, bio: document.getElementById('pi-bio').value, recruitment: document.getElementById('pi-recruitment').value.split('\n').filter(l=>l.trim()!=='') }; }
+    function renderContact() { const c = globalData.common || {}; document.getElementById('comm-name').value = c.lab_name||''; document.getElementById('comm-copy').value = c.copyright||''; document.getElementById('comm-email').value = c.contact_email||''; document.getElementById('comm-addr').value = c.address||''; document.getElementById('comm-full').value = c.full_address||''; document.getElementById('comm-map').value = c.map_url||''; }
+    function updateContactData() { globalData.common = { ...globalData.common, lab_name: document.getElementById('comm-name').value, copyright: document.getElementById('comm-copy').value, contact_email: document.getElementById('comm-email').value, address: document.getElementById('comm-addr').value, full_address: document.getElementById('comm-full').value, map_url: document.getElementById('comm-map').value }; }
+    function renderNews() { document.getElementById('news-list').innerHTML = (globalData.index.news||[]).map((item,i) => `<tr><td class="ps-4 text-muted">${item.date}</td><td class="fw-bold text-dark">${item.title}</td><td class="text-end pe-4"><button class="btn btn-outline-primary action-btn me-1" onclick="openModal('newsModal',${i})"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-danger action-btn" onclick="delItem('index.news',${i})"><i class="bi bi-trash"></i></button></td></tr>`).join(''); }
+    function renderActivities() { document.getElementById('activity-list').innerHTML = (globalData.index.activities||[]).map((item,i) => `<tr><td class="ps-4"><img src="${item.img||''}" class="img-thumbnail-small"></td><td><div class="fw-bold">${item.title}</div><small class="text-muted">${item.date}</small></td><td class="text-end pe-4"><button class="btn btn-outline-primary action-btn me-1" onclick="openModal('activityModal',${i})"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-danger action-btn" onclick="delItem('index.activities',${i})"><i class="bi bi-trash"></i></button></td></tr>`).join(''); }
+    function renderMembers() { document.getElementById('member-grid').innerHTML = (globalData.members||[]).map((m,i) => `<div class="col-md-6 col-xl-4"><div class="card h-100 border-0 shadow-sm"><div class="card-body d-flex align-items-center"><img src="${m.img||''}" class="rounded-circle me-3 border" width="60" height="60" style="object-fit:cover"><div class="flex-grow-1"><div class="fw-bold text-dark">${m.name}</div><div class="small text-muted">${m.research}</div></div><div class="ms-2"><button class="btn btn-light text-primary btn-sm me-1" onclick="openModal('memberModal',${i})"><i class="bi bi-pencil-fill"></i></button><button class="btn btn-light text-danger btn-sm" onclick="delItem('members',${i})"><i class="bi bi-trash-fill"></i></button></div></div></div></div>`).join(''); }
+    function renderResearch() { const row = (t, i, p) => `<tr><td><div class="text-truncate" style="max-width:350px">${t}</div></td><td class="text-end"><button class="btn btn-light text-primary btn-sm me-1" onclick="openModal('${p}',${i})"><i class="bi bi-pencil"></i></button><button class="btn btn-light text-danger btn-sm" onclick="delItem('${pathFromModal(p)}',${i})"><i class="bi bi-trash"></i></button></td></tr>`; document.getElementById('paper-list').innerHTML = (globalData.research.papers||[]).map((x,i)=>row(x.title,i,'paperModal')).join(''); document.getElementById('project-list').innerHTML = (globalData.research.projects||[]).map((x,i)=>row(x.title,i,'projectModal')).join(''); document.getElementById('ip-list').innerHTML = (globalData.research.ip||[]).map((x,i)=>row(x.title,i,'ipModal')).join(''); }
+    function renderCompetitions() { document.getElementById('comp-list').innerHTML = (globalData.competitions||[]).map((c,i) => `<tr><td class="ps-4"><span class="badge bg-light text-dark border">${c.year}</span></td><td><div class="fw-bold">${c.title}</div><small class="text-primary">${c.award}</small></td><td class="text-end pe-4"><button class="btn btn-outline-primary action-btn me-1" onclick="openModal('compModal',${i})"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-danger action-btn" onclick="delItem('competitions',${i})"><i class="bi bi-trash"></i></button></td></tr>`).join(''); }
+
+    function pathFromModal(m) { return {paperModal:'research.papers', projectModal:'research.projects', ipModal:'research.ip'}[m]; }
+    function delItem(path, idx) { if(confirm('确定删除吗？')){ getNestedData(path).splice(idx,1); pushDataToServer(); } }
+    function getNestedData(path) { return path.split('.').reduce((obj, key) => (obj && obj[key] !== 'undefined') ? obj[key] : undefined, globalData); }
+    function toggleLoading(show, text="处理中...") { const overlay = document.getElementById('loading-overlay'); document.getElementById('loading-text').innerText = text; overlay.style.display = show ? 'flex' : 'none'; }
+    function triggerUpload(btn) { btn.nextElementSibling.click(); }
+    
+    function uploadFile(input) {
+        if(!input.files[0]) return;
+        toggleLoading(true, "上传文件中...");
+        const fd = new FormData(); fd.append('file', input.files[0]);
+        const urlIn = input.previousElementSibling.previousElementSibling;
+        fetch('/api/upload', {method:'POST',body:fd}).then(r=>r.json()).then(d=>{ urlIn.value=d.success?d.url:''; if(d.success && urlIn.id === 'act-img') previewImage(d.url, 'act-img-prev'); if(d.success && urlIn.id === 'comp-img') previewImage(d.url, 'comp-img-prev'); toggleLoading(false); if(!d.success) alert('上传失败'); });
+    }
+
+    function saveNews() { saveItem('index.news', document.getElementById('news-idx').value, {date:document.getElementById('news-date').value, title:document.getElementById('news-title').value, content:document.getElementById('news-content').value}); }
+    function saveActivity() { saveItem('index.activities', document.getElementById('act-idx').value, {title:document.getElementById('act-title').value, date:document.getElementById('act-date').value, img:document.getElementById('act-img').value, description:document.getElementById('act-desc').value, content:document.getElementById('act-content').value}); }
+    
+    // 核心更新：保存成员时加入 competitions 字段
+    function saveMember() { 
+        saveItem('members', document.getElementById('mem-idx').value, {
+            name: document.getElementById('mem-name').value, 
+            grade: document.getElementById('mem-grade').value, 
+            type: document.getElementById('mem-type').value, 
+            status: document.getElementById('mem-status').value, 
+            img: document.getElementById('mem-img').value, 
+            research: document.getElementById('mem-research').value, 
+            papers: document.getElementById('mem-papers').value, 
+            projects: document.getElementById('mem-projects').value, 
+            competitions: document.getElementById('mem-competitions').value, // 新增
+            destination: document.getElementById('mem-dest').value
+        }); 
+    }
+    
+    function savePaper() { const type = document.getElementById('pap-type').value; const rank = document.getElementById('pap-rank').value; const isTop = document.getElementById('pap-is-top').checked; let finalSciStr = `${type} ${rank}`; if (isTop && type === 'SCI') finalSciStr += " Top"; saveItem('research.papers', document.getElementById('pap-idx').value, { year: document.getElementById('pap-year').value, title: document.getElementById('pap-title').value, title_cn: document.getElementById('pap-title-cn').value, authors: document.getElementById('pap-authors').value, journal: document.getElementById('pap-journal').value, sci: finalSciStr, if: document.getElementById('pap-if').value, abstract: document.getElementById('pap-abstract').value, pdf_url: document.getElementById('pap-pdf').value }); }
+    function saveProject() { saveItem('research.projects', document.getElementById('proj-idx').value, {title:document.getElementById('proj-title').value, id:document.getElementById('proj-id').value, period:document.getElementById('proj-period').value, status:document.getElementById('proj-status').value, content:document.getElementById('proj-content').value}); }
+    function saveIp() { saveItem('research.ip', document.getElementById('ip-idx').value, {title:document.getElementById('ip-title').value, owners:document.getElementById('ip-owners').value, year:document.getElementById('ip-year').value, status:document.getElementById('ip-status').value, description:document.getElementById('ip-desc').value}); }
+    function saveComp() { const compLevel = document.getElementById('comp-comp-level').value; const awardLevel = document.getElementById('comp-award-level').value; const rank = document.getElementById('comp-rank').value; const finalAward = awardLevel + rank; saveItem('competitions', document.getElementById('comp-idx').value, { year: document.getElementById('comp-year').value, award: finalAward, comp_level: compLevel, title: document.getElementById('comp-title').value, team: document.getElementById('comp-team').value, description: document.getElementById('comp-desc').value, img: document.getElementById('comp-img').value }); }
+
+    function updatePaperRankOptions() { const type = document.getElementById('pap-type').value; const rankSelect = document.getElementById('pap-rank'); const topCheck = document.getElementById('pap-is-top'); rankSelect.innerHTML = ''; if (type === 'SCI') { ['一区', '二区', '三区', '四区'].forEach(o => rankSelect.add(new Option(o, o))); topCheck.disabled = false; } else if (type === 'CCF') { ['A类', 'B类', 'C类'].forEach(o => rankSelect.add(new Option(o, o))); topCheck.checked = false; topCheck.disabled = true; } else { ['中文核心', 'EI', '普通'].forEach(o => rankSelect.add(new Option(o, o))); topCheck.checked = false; topCheck.disabled = true; } }
+
+    function openModal(id, idx = -1) {
+        const m = new bootstrap.Modal(document.getElementById(id));
+        const f = document.getElementById(id);
+        const idxInputIds = {'newsModal':'news-idx', 'activityModal':'act-idx', 'memberModal':'mem-idx', 'paperModal':'pap-idx', 'projectModal':'proj-idx', 'ipModal':'ip-idx', 'compModal':'comp-idx'};
+        if (idxInputIds[id]) document.getElementById(idxInputIds[id]).value = idx;
+
+        if (id === 'memberModal') { if (cropper) { cropper.destroy(); cropper = null; } document.getElementById('crop-image-target').style.display = 'none'; document.getElementById('crop-placeholder').style.display = 'block'; document.getElementById('file-upload-mem').value = ''; document.querySelector('.preview-circle').innerHTML = ''; }
+        if (id === 'activityModal') { document.getElementById('act-img-prev').style.display = 'none'; }
+        if (id === 'compModal') { const prev = document.getElementById('comp-img-prev'); if(prev) { prev.src = ''; prev.style.display = 'none'; } }
+
+        if (idx === -1) {
+            f.querySelectorAll('input:not([type=hidden]), textarea').forEach(i => i.value = '');
+            if (id === 'paperModal') { document.getElementById('pap-type').value = 'SCI'; updatePaperRankOptions(); }
+            if (id.includes('news') || id.includes('act')) f.querySelector('input[type=date]').value = new Date().toISOString().split('T')[0];
+        } else {
+            let d = null;
+            if (id === 'newsModal') d = globalData.index.news[idx];
+            else if (id === 'activityModal') d = globalData.index.activities[idx];
+            else if (id === 'memberModal') d = globalData.members[idx];
+            else if (id === 'paperModal') d = globalData.research.papers[idx];
+            else if (id === 'projectModal') d = globalData.research.projects[idx];
+            else if (id === 'ipModal') d = globalData.research.ip[idx];
+            else if (id === 'compModal') d = globalData.competitions[idx];
+
+            if (d) {
+                if (id === 'memberModal') {
+                    // 核心更新：回显 competitions 字段
+                    ['name', 'grade', 'type', 'status', 'img', 'research', 'papers', 'projects', 'competitions', 'destination'].forEach(k => { const el = document.getElementById(k === 'destination' ? 'mem-dest' : 'mem-' + k); if(el) el.value = d[k] || ''; });
+                    if (d.img) document.querySelector('.preview-circle').innerHTML = `<img src="${d.img}" style="width:100%;height:100%;object-fit:cover;">`;
+                }
+                else if (id === 'paperModal') {
+                    ['year', 'title', 'authors', 'journal', 'if', 'abstract'].forEach(k => { document.getElementById('pap-' + k).value = d[k] || ''; });
+                    document.getElementById('pap-title-cn').value = d.title_cn || '';
+                    document.getElementById('pap-pdf').value = d.pdf_url || '';
+                    const sciStr = (d.sci || "").toUpperCase();
+                    let typeVal = 'OTHER';
+                    if (sciStr.includes('SCI')) typeVal = 'SCI'; else if (sciStr.includes('CCF')) typeVal = 'CCF';
+                    document.getElementById('pap-type').value = typeVal;
+                    updatePaperRankOptions();
+                    const rankSelect = document.getElementById('pap-rank');
+                    for (let i = 0; i < rankSelect.options.length; i++) { if (sciStr.includes(rankSelect.options[i].value)) { rankSelect.value = rankSelect.options[i].value; break; } }
+                    document.getElementById('pap-is-top').checked = sciStr.includes('TOP');
+                    document.getElementById('pap-is-top').disabled = (typeVal !== 'SCI');
+                } else if (id === 'compModal') {
+                    document.getElementById('comp-year').value = d.year || '';
+                    document.getElementById('comp-title').value = d.title || '';
+                    document.getElementById('comp-team').value = d.team || '';
+                    document.getElementById('comp-desc').value = d.description || '';
+                    document.getElementById('comp-img').value = d.img || '';
+                    const awardStr = d.award || "";
+                    const compLevelSel = document.getElementById('comp-comp-level');
+                    if (d.comp_level) { compLevelSel.value = d.comp_level; } else { if (awardStr.includes('国际')) compLevelSel.value = '国际级'; else if (awardStr.includes('国家')) compLevelSel.value = '国家级'; else if (awardStr.includes('省') || awardStr.includes('部')) compLevelSel.value = '省部级'; else if (awardStr.includes('校')) compLevelSel.value = '校级'; }
+                    const awardLevelSel = document.getElementById('comp-award-level');
+                    if (awardStr.includes('国际')) awardLevelSel.value = '国际级'; else if (awardStr.includes('国家')) awardLevelSel.value = '国家级'; else if (awardStr.includes('省') || awardStr.includes('部')) awardLevelSel.value = '省部级'; else if (awardStr.includes('校')) awardLevelSel.value = '校级';
+                    const rankSel = document.getElementById('comp-rank');
+                    const ranks = ['特等奖', '一等奖', '二等奖', '三等奖', '金奖', '银奖', '铜奖', '优秀奖', '优胜奖', '冠  军', '亚  军', '季  军'];
+                    for(const r of ranks) { if(awardStr.includes(r)) { rankSel.value = r; break; } }
+                    if (d.img) previewImage(d.img, 'comp-img-prev');
+                } else {
+                    const map = { newsModal: ['date', 'title', 'content'], activityModal: ['title', 'date', 'img', ['desc', 'description'], ['content', 'content']], projectModal: ['title', 'id', 'period', 'status', 'content'], ipModal: ['title', 'owners', 'year', 'status', ['desc', 'description']] };
+                    const prefix = {newsModal:'news-', activityModal:'act-', projectModal:'proj-', ipModal:'ip-'}[id];
+                    if (map[id]) { map[id].forEach(field => { const key = Array.isArray(field) ? field[1] : field; const suffix = Array.isArray(field) ? field[0] : field; if (document.getElementById(prefix + suffix)) document.getElementById(prefix + suffix).value = d[key] || ''; }); }
+                    if (id === 'activityModal' && d.img) previewImage(d.img, 'act-img-prev');
+                }
+            }
+        }
+        m.show();
+    }
+    
+    function initJsonEditor() { if(!editor) editor = new JSONEditor(document.getElementById('jsoneditor'), {mode:'tree',modes:['code','tree']}); editor.set(globalData); }
+    function showLogoutConfirmation() { const modal = new bootstrap.Modal(document.getElementById('logoutModal')); modal.show(); }
+    async function handleLogout(saveFirst) { const modalEl = document.getElementById('logoutModal'); const modal = bootstrap.Modal.getInstance(modalEl); if (modal) modal.hide(); if (saveFirst) { toggleLoading(true, "正在保存数据..."); try { const res = await fetch('/api/save', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(globalData) }); const d = await res.json(); if (!d.success) { alert('保存失败，请检查网络！退出已取消。'); toggleLoading(false); return; } } catch (e) { console.error(e); alert('保存时发生错误！退出已取消。'); toggleLoading(false); return; } } performFastLogout(); }
+    function performFastLogout() { toggleLoading(true, "正在安全退出..."); fetch('/api/logout', {method: 'POST'}).then(() => { setTimeout(() => { toggleLoading(false); document.getElementById('admin-section').style.display = 'none'; document.getElementById('login-section').style.display = 'flex'; globalData = {}; if(editor) editor.set({}); document.getElementById('password').value = ''; const toastHtml = `<div class="position-fixed top-0 end-0 p-3" style="z-index: 1100"><div id="logoutToast" class="toast align-items-center text-white bg-dark border-0 showing"><div class="d-flex"><div class="toast-body">已安全退出</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>`; document.body.insertAdjacentHTML('beforeend', toastHtml); setTimeout(() => document.getElementById('logoutToast').remove(), 2000); }, 300); }).catch(err => { toggleLoading(false); alert("退出请求异常，请强制刷新页面"); location.reload(); }); }
+</script>
+</body>
+</html>

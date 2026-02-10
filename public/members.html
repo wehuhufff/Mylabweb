@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>团队成员 - 信安联盟实验室</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body> 
+   
+   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">信安联盟实验室</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="pi.html">导师介绍</a></li>
+                <li class="nav-item"><a class="nav-link" href="research.html">科研成果</a></li>
+                <li class="nav-item"><a class="nav-link" href="competitions.html">竞赛成果</a></li>
+                <li class="nav-item"><a class="nav-link" href="members.html">团队成员</a></li>
+                <li class="nav-item"><a class="nav-link" href="news.html">实验室新闻</a></li> 
+                <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <div class="container my-5 py-3">
+        
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-dark">团队成员</h1>
+            <p class="text-secondary">Our Research Team</p>
+            <div style="width: 50px; height: 4px; background: var(--academic-blue); margin: 15px auto; border-radius: 2px;"></div>
+        </div>
+        
+        <div class="filter-box-modern mb-5">
+            <div class="row g-4 align-items-end">
+                <div class="col-md-4">
+                    <label class="filter-label-custom"><i class="bi bi-mortarboard-fill"></i> 培养状态</label>
+                    <select id="filter-status" class="form-select form-select-custom" onchange="applyFilters()">
+                        <option value="all">全部状态 / All Status</option>
+                        <option value="current">在读成员 (Current)</option>
+                        <option value="alumni">毕业生 (Alumni)</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="filter-label-custom"><i class="bi bi-person-badge-fill"></i> 学生类型</label>
+                    <select id="filter-type" class="form-select form-select-custom" onchange="applyFilters()">
+                        <option value="all">全部类型 / All Types</option>
+                        <option value="grad">研究生 (Graduate)</option>
+                        <option value="undergrad">本科生 (Undergraduate)</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-reset-custom" onclick="resetFilters()">
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>重置筛选条件
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="members-grid">
+            <div id="grouped-members-container">
+                <div class="col-12 text-center text-muted py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+            </div>
+            
+            <div id="no-result-msg" style="display:none;" class="text-center p-5 text-muted bg-white rounded-4 shadow-sm border border-light">
+                <div class="mb-3"><i class="bi bi-emoji-frown fs-1 text-secondary opacity-50" style="font-size: 3rem;"></i></div>
+                <h5 class="fw-bold">未找到匹配的成员</h5>
+                <p class="small">请尝试调整筛选条件</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="memberModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5 pt-0">
+                    <div class="row g-5"> 
+                        <div class="col-md-4 text-center d-flex flex-column align-items-center">
+                            <img id="modal-img" src="" class="img-fluid rounded-circle shadow-lg border border-4 border-white mb-3" style="width: 160px; height: 160px; object-fit: cover;">
+                            <h3 id="modal-name" class="fw-bold text-dark mb-2"></h3>
+                            <span id="modal-grade" class="badge rounded-pill px-3 py-2 mb-3"></span>
+                            
+                            <div id="modal-destination-container" class="w-100"></div>
+                        </div>
+                        
+                        <div class="col-md-8">
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-secondary text-uppercase small mb-2" style="letter-spacing:1px; opacity:0.8;">
+                                    <i class="bi bi-compass-fill me-2 text-primary"></i>研究方向
+                                </h6>
+                                <div id="modal-research" class="fw-bold text-dark fs-5"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-secondary text-uppercase small mb-2" style="letter-spacing:1px; opacity:0.8;">
+                                    <i class="bi bi-journal-text me-2 text-primary"></i>论文成果
+                                </h6>
+                                <div id="modal-papers" class="text-secondary small bg-light p-3 rounded-3 border border-light"></div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-secondary text-uppercase small mb-2" style="letter-spacing:1px; opacity:0.8;">
+                                    <i class="bi bi-kanban-fill me-2 text-success"></i>参与项目
+                                </h6>
+                                <div id="modal-projects" class="text-secondary small bg-light p-3 rounded-3 border border-light"></div>
+                            </div>
+
+                            <div class="mb-2">
+                                <h6 class="fw-bold text-secondary text-uppercase small mb-2" style="letter-spacing:1px; opacity:0.8;">
+                                    <i class="bi bi-trophy-fill me-2 text-warning"></i>参与竞赛
+                                </h6>
+                                <div id="modal-comps" class="text-secondary small bg-light p-3 rounded-3 border border-light"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-unified">
+        <div class="container text-center"><p class="mb-0 small text-white-50"></p></div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function applyFilters() {
+            const status = document.getElementById('filter-status').value;
+            const type = document.getElementById('filter-type').value;
+            const groups = document.querySelectorAll('.group-section');
+            let totalVisible = 0;
+            groups.forEach(group => {
+                const members = group.querySelectorAll('.member-item');
+                let groupVisibleCount = 0;
+                members.forEach(m => {
+                    const matchStatus = (status === 'all' || m.dataset.status === status);
+                    const matchType = (type === 'all' || m.dataset.type === type);
+                    if (matchStatus && matchType) { m.style.display = 'block'; groupVisibleCount++; } 
+                    else { m.style.display = 'none'; }
+                });
+                if (groupVisibleCount > 0) { group.style.display = 'block'; totalVisible += groupVisibleCount; } 
+                else { group.style.display = 'none'; }
+            });
+            document.getElementById('no-result-msg').style.display = totalVisible === 0 ? 'block' : 'none';
+        }
+        function resetFilters() { document.getElementById('filter-status').value = 'all'; document.getElementById('filter-type').value = 'all'; applyFilters(); }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
